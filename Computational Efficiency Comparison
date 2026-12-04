@@ -1,0 +1,153 @@
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Table 8: Computational Efficiency Comparison
+
+methods = [
+    'CNN', 'LSTM', 'GRU', 'XGBoost',
+    'Transformer', 'HDL', 'Proposed'
+]
+
+training_time = [304, 378, 361, 218, 432, 398, 268]
+
+inference_time = [
+    8.06, 8.94, 8.32, 5.12, 9.86, 6.32, 4.08
+]
+
+model_size = [21.2, 27.2, 24.6, 17.4, 36.4, 30.4, 16.2]
+
+memory_consumption = [418, 468, 446, 332, 584, 521, 344]
+
+computational_complexity = [
+    8.96, 10.98, 10.18, 7.24, 14.26, 12.64, 7.58
+]
+
+# Create 2x3 subplot layout
+fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+
+x = np.arange(len(methods))
+
+# Common stem plot function
+def plot_graph(ax, values, color, ylabel,
+               ymin, ymax, step):
+
+    markerline, stemlines, baseline = ax.stem(
+        x,
+        values,
+        linefmt='-',
+        markerfmt='o',
+        basefmt=' '
+    )
+
+    plt.setp(
+        stemlines,
+        color=color,
+        linewidth=1.8
+    )
+
+    plt.setp(
+        markerline,
+        markerfacecolor=color,
+        markeredgecolor='black',
+        markeredgewidth=0.7,
+        markersize=8
+    )
+
+    ax.set_xticks(x)
+
+    ax.set_xticklabels(
+        methods,
+        rotation=25,
+        ha='right',
+        fontweight='bold',
+        fontsize=8
+    )
+
+    ax.set_xlabel('Method', fontweight='bold')
+    ax.set_ylabel(ylabel, fontweight='bold')
+
+    ax.set_ylim(ymin, ymax)
+
+    ax.set_yticks(
+        np.arange(ymin, ymax + 0.1, step)
+    )
+
+    ax.grid(
+        axis='y',
+        linestyle=':',
+        alpha=0.45
+    )
+
+    ax.set_axisbelow(True)
+
+
+# (a) Training Time
+plot_graph(
+    axes[0, 0],
+    training_time,
+    'royalblue',
+    'Training Time (s)',
+    0, 500, 100
+)
+
+# (b) Inference Time
+plot_graph(
+    axes[0, 1],
+    inference_time,
+    'crimson',
+    'Inference Time (ms)',
+    0, 12, 2
+)
+
+# (c) Model Size
+plot_graph(
+    axes[0, 2],
+    model_size,
+    'forestgreen',
+    'Model Size (MB)',
+    0, 40, 5
+)
+
+# (d) Memory Consumption
+plot_graph(
+    axes[1, 0],
+    memory_consumption,
+    'darkorange',
+    'Memory Consumption (MB)',
+    0, 650, 100
+)
+
+# (e) Computational Complexity
+plot_graph(
+    axes[1, 1],
+    computational_complexity,
+    'purple',
+    'Computational Complexity (GFLOPs)',
+    0, 16, 2
+)
+
+# Remove unused sixth subplot
+fig.delaxes(axes[1, 2])
+
+# Overall figure title
+fig.suptitle(
+    'Figure 10: Representation of Computational Efficiency Across Different Learning Methods',
+    fontsize=14,
+    fontweight='bold',
+    y=1.02
+)
+
+plt.tight_layout()
+
+# Save high-resolution figure
+plt.savefig(
+    'Figure10_Computational_Efficiency.png',
+    dpi=300,
+    bbox_inches='tight'
+)
+
+plt.show()
+
+print("Figure 10 generated successfully!")
+print("Saved as Figure10_Computational_Efficiency.png")
