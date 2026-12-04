@@ -1,0 +1,121 @@
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Table 7: Communication Cost Comparison
+
+methods = [
+    'CNN', 'LSTM', 'GRU', 'XGBoost',
+    'Transformer', 'HDL', 'Proposed'
+]
+
+communication_overhead = [176, 169, 161, 124, 186, 148, 132]
+
+communication_time = [
+    28.92, 27.14, 25.83, 18.62, 29.41, 22.16, 19.84
+]
+
+throughput = [192, 204, 218, 274, 236, 259, 291]
+
+network_traffic = [229, 218, 206, 158, 214, 181, 166]
+
+# Create 2x2 subplot layout
+fig, axes = plt.subplots(2, 2, figsize=(13, 10))
+
+x = np.arange(len(methods))
+
+# Common plotting function
+def plot_graph(ax, values, color, ylabel, ymin, ymax, step):
+
+    markerline, stemlines, baseline = ax.stem(
+        x, values,
+        linefmt='-',
+        markerfmt='o',
+        basefmt=' '
+    )
+
+    plt.setp(stemlines, color=color, linewidth=1.8)
+
+    plt.setp(
+        markerline,
+        markerfacecolor=color,
+        markeredgecolor='black',
+        markeredgewidth=0.7,
+        markersize=8
+    )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(
+        methods,
+        rotation=20,
+        ha='right',
+        fontweight='bold',
+        fontsize=9
+    )
+
+    ax.set_xlabel('Method', fontweight='bold')
+    ax.set_ylabel(ylabel, fontweight='bold')
+
+    ax.set_ylim(ymin, ymax)
+    ax.set_yticks(np.arange(ymin, ymax + 0.1, step))
+
+    ax.grid(axis='y', linestyle=':', alpha=0.45)
+    ax.set_axisbelow(True)
+
+
+# Graph 1: Communication Overhead
+plot_graph(
+    axes[0, 0],
+    communication_overhead,
+    'royalblue',
+    'Communication Overhead (MB)',
+    100, 200, 20
+)
+
+# Graph 2: Communication Time
+plot_graph(
+    axes[0, 1],
+    communication_time,
+    'crimson',
+    'Communication Time (s)',
+    0, 35, 5
+)
+
+# Graph 3: Throughput
+plot_graph(
+    axes[1, 0],
+    throughput,
+    'forestgreen',
+    'Throughput (Samples/s)',
+    150, 320, 25
+)
+
+# Graph 4: Network Traffic
+plot_graph(
+    axes[1, 1],
+    network_traffic,
+    'darkorange',
+    'Network Traffic (MB)',
+    100, 250, 25
+)
+
+# Figure title
+fig.suptitle(
+    'Figure 9: Communication Cost and Network Efficiency Across Different Methods',
+    fontsize=13,
+    fontweight='bold',
+    y=1.02
+)
+
+plt.tight_layout()
+
+# Save high-resolution image
+plt.savefig(
+    'Figure9_Communication_Cost_Comparison.png',
+    dpi=300,
+    bbox_inches='tight'
+)
+
+plt.show()
+
+print("Figure 9 generated successfully!")
