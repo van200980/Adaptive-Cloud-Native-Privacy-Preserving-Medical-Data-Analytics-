@@ -1,1 +1,85 @@
 
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Table 5: Performance Comparison
+methods = [
+    'CNN', 'LSTM', 'GRU', 'XGBoost',
+    'Transformer', 'HDL', 'Proposed'
+]
+
+accuracy = [95.86, 96.52, 96.88, 97.74, 97.93, 98.36, 98.81]
+precision = [95.54, 96.26, 96.73, 97.58, 97.79, 98.18, 98.63]
+recall = [95.31, 96.08, 96.58, 97.37, 97.66, 98.02, 98.49]
+specificity = [96.11, 96.79, 97.16, 97.95, 98.14, 98.48, 98.92]
+f1_score = [95.42, 96.17, 96.65, 97.47, 97.72, 98.09, 98.56]
+
+auc_values = [0.974, 0.979, 0.983, 0.989, 0.991, 0.994, 0.996]
+
+# Create figure
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 8))
+
+x = np.arange(len(methods))
+
+# GRAPH 1: Performance Comparison
+ax1.plot(x, accuracy, 'o--', label='Accuracy', linewidth=1.8)
+ax1.plot(x, precision, 's--', label='Precision', linewidth=1.8)
+ax1.plot(x, recall, '^--', label='Recall', linewidth=1.8)
+ax1.plot(x, specificity, 'D--', label='Specificity', linewidth=1.8)
+ax1.plot(x, f1_score, 'P--', label='F1-Score', linewidth=1.8)
+
+ax1.set_xticks(x)
+ax1.set_xticklabels(methods, rotation=20, ha='right')
+ax1.set_ylabel('Performance (%)', fontweight='bold')
+ax1.set_xlabel('Methods', fontweight='bold')
+ax1.set_ylim(94.5, 99.5)
+ax1.set_yticks(np.arange(95, 100, 1))
+ax1.grid(True, linestyle=':', alpha=0.6)
+ax1.legend(loc='lower right', fontsize=8)
+ax1.set_title('(a) Performance Comparison')
+
+# GRAPH 2: ROC Curves
+fpr = np.linspace(0, 1, 1000)
+
+for method, auc in zip(methods, auc_values):
+
+    # Illustrative ROC curve with specified theoretical AUC
+    b = auc / (1 - auc)
+    tpr = 1 - (1 - fpr) ** b
+
+    ax2.plot(
+        fpr, tpr,
+        linewidth=1.8,
+        label=f'{method} (AUC={auc:.3f})'
+    )
+
+# Random classifier
+ax2.plot(
+    [0, 1], [0, 1],
+    'k--',
+    linewidth=1.5,
+    label='Random'
+)
+
+ax2.set_xlim(0, 1)
+ax2.set_ylim(0, 1.02)
+ax2.set_xlabel('False Positive Rate', fontweight='bold')
+ax2.set_ylabel('True Positive Rate', fontweight='bold')
+ax2.grid(True, linestyle=':', alpha=0.6)
+ax2.legend(loc='lower right', fontsize=8)
+ax2.set_title('(b) ROC Curve Analysis')
+
+# Final formatting
+plt.tight_layout()
+
+# Save high-resolution figure
+plt.savefig(
+    'Table5_Performance_Comparison.png',
+    dpi=300,
+    bbox_inches='tight'
+)
+
+plt.show()
+
+print("Table 5 graphs generated successfully!")
+
