@@ -1,0 +1,60 @@
+# Ablation Study of the Proposed Framework
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Data
+df = pd.DataFrame({
+    "Configuration": [
+        "Without Federated Learning",
+        "Without Privacy-Preserving Module",
+        "Without Lightweight Intelligence",
+        "Without Adaptive Client Selection",
+        "Complete Proposed Framework",
+    ],
+    "Accuracy (%)": [97.84, 98.53, 98.21, 98.34, 98.81],
+    "Privacy Preservation Rate (%)": [90.68, 82.74, 94.86, 95.02, 95.16],
+    "Communication Overhead (MB)": [118, 126, 138, 154, 132],
+    "Inference Time (ms)": [3.84, 4.02, 5.14, 4.26, 4.08],
+})
+print(df)
+
+# Short x-axis labels so they fit
+short_labels = [
+    "w/o FL",
+    "w/o Privacy\nModule",
+    "w/o Light.\nIntelligence",
+    "w/o Adaptive\nSelection",
+    "Complete\nFramework",
+]
+colors = ["#1f77b4", "#ff7f0e", "#2ca02c", "#9467bd", "#e377c2"]
+
+# Y-axis limits per metric (zoomed where differences are small)
+ylims = {
+    "Accuracy (%)": (97.0, 99.2),
+    "Privacy Preservation Rate (%)": (80.0, 98.0),
+    "Communication Overhead (MB)": (0, 180),
+    "Inference Time (ms)": (0, 6),
+}
+fmt = {
+    "Accuracy (%)": "%.2f",
+    "Privacy Preservation Rate (%)": "%.2f",
+    "Communication Overhead (MB)": "%d",
+    "Inference Time (ms)": "%.2f",
+}
+
+fig, axes = plt.subplots(2, 2, figsize=(13, 10))
+axes = axes.flatten()
+
+for ax, metric in zip(axes, df.columns[1:]):
+    bars = ax.bar(short_labels, df[metric], color=colors, width=0.6)
+    ax.bar_label(bars, fmt=fmt[metric], fontsize=9, padding=2)
+    ax.set_title(metric, fontsize=12, fontweight="bold")
+    ax.set_ylim(*ylims[metric])
+    ax.grid(True, axis="y", linestyle="--", alpha=0.6)
+    ax.tick_params(axis="x", labelsize=8)
+
+fig.suptitle("Ablation Study of the Proposed Framework",
+             fontsize=15, fontweight="bold")
+plt.tight_layout(rect=[0, 0, 1, 0.96])
+plt.savefig("ablation_study.png", dpi=300)
+plt.show()
