@@ -1,0 +1,134 @@
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Table 9: Resource Utilization Comparison
+
+methods = [
+    'CNN', 'LSTM', 'GRU', 'XGBoost',
+    'Transformer', 'HDL', 'Proposed'
+]
+
+cpu_utilization = [72.4, 75.6, 73.8, 58.6, 82.3, 77.4, 61.8]
+
+gpu_utilization = [67.8, 71.4, 69.2, 46.8, 79.6, 73.8, 49.7]
+
+memory_utilization = [4.56, 5.18, 4.86, 3.08, 6.74, 5.62, 3.32]
+
+energy_consumption = [121, 136, 129, 79, 168, 144, 84]
+
+# Create 2x2 subplot layout
+fig, axes = plt.subplots(2, 2, figsize=(13, 10))
+
+x = np.arange(len(methods))
+
+# Common stem plot function
+def plot_graph(ax, values, color, ylabel,
+               ymin, ymax, step):
+
+    markerline, stemlines, baseline = ax.stem(
+        x,
+        values,
+        linefmt='-',
+        markerfmt='o',
+        basefmt=' '
+    )
+
+    plt.setp(
+        stemlines,
+        color=color,
+        linewidth=1.8
+    )
+
+    plt.setp(
+        markerline,
+        markerfacecolor=color,
+        markeredgecolor='black',
+        markeredgewidth=0.7,
+        markersize=8
+    )
+
+    ax.set_xticks(x)
+
+    ax.set_xticklabels(
+        methods,
+        rotation=20,
+        ha='right',
+        fontweight='bold',
+        fontsize=9
+    )
+
+    ax.set_xlabel('Method', fontweight='bold')
+    ax.set_ylabel(ylabel, fontweight='bold')
+
+    ax.set_ylim(ymin, ymax)
+    ax.set_yticks(
+        np.arange(ymin, ymax + 0.001, step)
+    )
+
+    ax.grid(
+        axis='y',
+        linestyle=':',
+        alpha=0.45
+    )
+
+    ax.set_axisbelow(True)
+
+
+# Graph 1: CPU Utilization
+plot_graph(
+    axes[0, 0],
+    cpu_utilization,
+    'royalblue',
+    'CPU Utilization (%)',
+    0, 100, 10
+)
+
+# Graph 2: GPU Utilization
+plot_graph(
+    axes[0, 1],
+    gpu_utilization,
+    'crimson',
+    'GPU Utilization (%)',
+    0, 100, 10
+)
+
+# Graph 3: Memory Utilization
+plot_graph(
+    axes[1, 0],
+    memory_utilization,
+    'forestgreen',
+    'Memory Utilization (GB)',
+    0, 8, 1
+)
+
+# Graph 4: Energy Consumption
+plot_graph(
+    axes[1, 1],
+    energy_consumption,
+    'darkorange',
+    'Energy Consumption (Wh)',
+    0, 200, 20
+)
+
+# Overall figure title
+fig.suptitle(
+    'Figure 11: Resource Utilization Comparison Across Different Methods',
+    fontsize=14,
+    fontweight='bold',
+    y=1.02
+)
+
+plt.tight_layout()
+
+# Save high-resolution image
+plt.savefig(
+    'Figure11_Resource_Utilization_Comparison.png',
+    dpi=300,
+    bbox_inches='tight'
+)
+
+plt.show()
+
+print("Figure 11 generated successfully!")
+print("Saved as Figure11_Resource_Utilization_Comparison.png")
