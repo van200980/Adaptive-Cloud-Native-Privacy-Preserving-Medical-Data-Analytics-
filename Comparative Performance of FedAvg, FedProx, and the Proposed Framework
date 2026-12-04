@@ -1,0 +1,40 @@
+# Comparative Performance: FedAvg vs FedProx vs Proposed Framework
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Data
+df = pd.DataFrame({
+    "Approach": ["FedAvg", "FedProx", "Proposed Framework"],
+    "Accuracy %": [97.62, 98.02, 98.81],
+    "Precision %": [97.41, 97.84, 98.63],
+    "Recall %": [97.26, 97.71, 98.49],
+    "F1-score %": [97.33, 97.77, 98.56],
+    "ROC-AUC": [0.989, 0.992, 0.996],
+})
+print(df)
+
+# Plot 1: Accuracy, Precision, Recall, F1-score (grouped bar chart)
+metrics = ["Accuracy %", "Precision %", "Recall %", "F1-score %"]
+approaches = df["Approach"].tolist()
+x = np.arange(len(metrics))
+width = 0.25
+colors = ["#1f77b4", "#ff7f0e", "#e377c2"]
+
+fig, ax = plt.subplots(figsize=(10, 5))
+for i, approach in enumerate(approaches):
+    values = df.loc[i, metrics].values.astype(float)
+    bars = ax.bar(x + (i - 1) * width, values, width, label=approach, color=colors[i])
+    ax.bar_label(bars, fmt="%.2f", fontsize=8, padding=2)
+
+ax.set_title("Comparative Performance of FedAvg, FedProx, and the Proposed Framework",
+             fontsize=13, fontweight="bold")
+ax.set_ylabel("Score (%)", fontsize=12, fontweight="bold")
+ax.set_xticks(x)
+ax.set_xticklabels(metrics)
+ax.set_ylim(96.5, 99.2)  # zoomed in so the small differences are visible
+ax.grid(True, axis="y", linestyle="--", alpha=0.6)
+ax.legend(loc="lower right", fontsize=9)
+
+plt.tight_layout()
+plt.savefi
